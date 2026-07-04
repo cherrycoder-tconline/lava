@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* COVER */
+.cover {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc') center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover button {
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+}
+
+/* SECTION */
+.section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* HERO */
+.hero {
+  background: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486') center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.5);
+  padding: 40px;
+  border-radius: 20px;
+}
+
+/* TEXT */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+}
+
+/* FADE */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* COUNTDOWN */
+.countdown {
+  font-size: 30px;
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- COVER -->
+<div class="cover">
+  <button onclick="start()">💌 Mở thiệp</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none">
+
+  <!-- HERO -->
+  <div class="section hero">
+    <div class="overlay fade">
+      <p>Save The Date</p>
+      <h1>Nhi & A</h1>
+      <p>20.08.2026</p>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="section fade">
+    <div>
+      <h2>Wedding Info</h2>
+      <p>📍 TP.HCM</p>
+      <p>⏰ 18:00</p>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="section fade">
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <!-- RSVP -->
+  <div class="section fade">
+    <div>
+      <h2>RSVP</h2>
+      <input id="name" placeholder="Tên bạn">
+      <br><br>
+      <button onclick="send()">Gửi</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+/* OPEN */
+function start(){
+  document.querySelector('.cover').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+}
+
+/* FADE SCROLL */
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+  faders.forEach(el => {
+    if(el.getBoundingClientRect().top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+
+/* COUNTDOWN */
+const date = new Date("Aug 20, 2026").getTime();
+
+setInterval(()=>{
+  let now = new Date().getTime();
+  let d = Math.floor((date-now)/(1000*60*60*24));
+  document.getElementById("countdown").innerHTML = "⏳ " + d + " ngày nữa";
+},1000);
+
+/* RSVP */
+function send(){
+  let name = document.getElementById("name").value;
+  alert("Cảm ơn " + name);
+}
+
+</script>
+
+</body>
+</html>
